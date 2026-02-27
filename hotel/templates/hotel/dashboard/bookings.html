@@ -1,0 +1,78 @@
+{% extends 'hotel/dashboard/base.html' %}
+{% block title %}Bookings{% endblock %}
+{% block breadcrumb %}Bookings{% endblock %}
+{% block nav_bookings %}active{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-white font-serif">Bookings</h1>
+    <p class="text-white/40 text-sm mt-1">{{ bookings.count }} booking{{ bookings.count|pluralize }}</p>
+  </div>
+</div>
+
+<div class="card p-4 mb-6">
+  <form method="get" class="flex flex-wrap gap-3 items-center">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search by name, email, phone…"
+      class="dash-input flex-1 min-w-48 text-sm">
+    <select name="status" class="styled text-sm" onchange="this.form.submit()">
+      <option value="">All Statuses</option>
+      <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>⏳ Pending</option>
+      <option value="confirmed" {% if status_filter == 'confirmed' %}selected{% endif %}>✓ Confirmed</option>
+      <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>✗ Cancelled</option>
+      <option value="completed" {% if status_filter == 'completed' %}selected{% endif %}>★ Completed</option>
+    </select>
+    <button type="submit" class="btn-primary">Search</button>
+    {% if q or status_filter %}<a href="{% url 'dashboard_bookings' %}" class="btn-ghost">Clear</a>{% endif %}
+  </form>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="data-table">
+      <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Nights</th><th>Total</th><th>Status</th><th>Delete</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td class="text-white/30 text-xs font-mono">#{{ b.pk }}</td>
+          <td>
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-amber-600/20 flex items-center justify-center text-amber-400 text-xs font-bold flex-shrink-0">{{ b.guest_name|first|upper }}</div>
+              <div>
+                <p class="font-medium text-sm">{{ b.guest_name }}</p>
+                <p class="text-white/30 text-xs">{{ b.guest_email }}</p>
+                <p class="text-white/20 text-xs">{{ b.guest_phone }}</p>
+              </div>
+            </div>
+          </td>
+          <td class="text-white/70 text-sm">{{ b.room.name }}</td>
+          <td class="text-white/60 text-xs">{{ b.check_in|date:"M j, Y" }}</td>
+          <td class="text-white/60 text-xs">{{ b.check_out|date:"M j, Y" }}</td>
+          <td class="text-white/50 text-xs text-center">{{ b.total_nights }}</td>
+          <td class="text-amber-400 font-bold">${{ b.total_price }}</td>
+          <td>
+            <form method="post" action="{% url 'dashboard_booking_status' b.pk %}">
+              {% csrf_token %}
+              <select name="status" class="styled text-xs" onchange="this.form.submit()">
+                <option value="pending" {% if b.status == 'pending' %}selected{% endif %}>⏳ Pending</option>
+                <option value="confirmed" {% if b.status == 'confirmed' %}selected{% endif %}>✓ Confirmed</option>
+                <option value="cancelled" {% if b.status == 'cancelled' %}selected{% endif %}>✗ Cancelled</option>
+                <option value="completed" {% if b.status == 'completed' %}selected{% endif %}>★ Completed</option>
+              </select>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{% url 'dashboard_booking_delete' b.pk %}" onsubmit="return confirm('Delete booking #{{ b.pk }}?')">
+              {% csrf_token %}
+              <button class="btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9" class="text-center text-white/30 py-12">No bookings found</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

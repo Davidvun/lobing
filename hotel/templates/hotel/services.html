@@ -1,0 +1,28 @@
+{% extends 'hotel/base.html' %}
+{% block title %}Services – Volcano View Hotel{% endblock %}
+{% block content %}
+<section class="py-24 bg-white min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-3">What We Offer</p>
+      <h1 class="text-4xl font-bold text-gray-900 font-serif">Hotel Services</h1>
+      <div class="w-14 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for service in services %}
+      <div class="p-8 rounded-2xl border border-gray-100 hover:border-amber-200 hover:shadow-xl transition group">
+        <div class="w-14 h-14 bg-amber-50 group-hover:bg-amber-600 rounded-2xl flex items-center justify-center mb-5 transition duration-300">
+          <i class="fa-solid fa-{{ service.icon }} text-2xl text-amber-600 group-hover:text-white transition duration-300"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ service.title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">{{ service.description }}</p>
+      </div>
+      {% empty %}
+      <div class="col-span-3 text-center py-16 text-gray-400">
+        <p>No services listed yet. Check back soon!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'hotel/dashboard/base.html' %}
+{% block title %}{% if room %}Edit Room{% else %}Add Room{% endif %}{% endblock %}
+{% block breadcrumb %}<a href="{% url 'dashboard_rooms' %}" class="hover:text-white/60">Rooms</a> <span class="text-white/20 mx-1">/</span> {% if room %}Edit{% else %}Add{% endif %}{% endblock %}
+{% block nav_rooms %}active{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl">
+  <h1 class="text-2xl font-bold text-white font-serif mb-6">{% if room %}Edit Room{% else %}Add New Room{% endif %}</h1>
+  <div class="card p-8">
+    <form method="post" enctype="multipart/form-data" class="space-y-5">
+      {% csrf_token %}
+      {% if form.errors %}<div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-red-400 text-sm">Please fix the errors below.</div>{% endif %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="md:col-span-2">
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Room Name *</label>
+          <input type="text" name="name" value="{{ form.name.value|default:'' }}" required placeholder="e.g. King Suite, Bedroom One"
+            class="dash-input w-full {% if form.name.errors %}border-red-500/50{% endif %}">
+          {% if form.name.errors %}<p class="text-red-400 text-xs mt-1">{{ form.name.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Category *</label>
+          <select name="category" class="styled w-full py-2.5 text-sm">
+            <option value="single" {% if form.category.value == 'single' %}selected{% endif %}>Single Room</option>
+            <option value="double" {% if form.category.value == 'double' %}selected{% endif %}>Double Room</option>
+            <option value="suite" {% if form.category.value == 'suite' %}selected{% endif %}>Suite</option>
+            <option value="family" {% if form.category.value == 'family' %}selected{% endif %}>Family Room</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Price Per Night ($) *</label>
+          <input type="number" name="price_per_night" value="{{ form.price_per_night.value|default:'' }}" required min="0" step="0.01" placeholder="40"
+            class="dash-input w-full {% if form.price_per_night.errors %}border-red-500/50{% endif %}">
+          {% if form.price_per_night.errors %}<p class="text-red-400 text-xs mt-1">{{ form.price_per_night.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Capacity (guests) *</label>
+          <input type="number" name="capacity" value="{{ form.capacity.value|default:'2' }}" required min="1"
+            class="dash-input w-full">
+        </div>
+
+        <div>
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Room Photo</label>
+          <input type="file" name="image" accept="image/*"
+            class="dash-input w-full text-white/50 file:bg-amber-600/20 file:text-amber-400 file:border-0 file:rounded-lg file:px-3 file:py-1 file:text-xs file:cursor-pointer file:mr-3">
+          {% if room and room.image %}
+          <div class="mt-2 flex items-center gap-2">
+            <img src="{{ room.image.url }}" alt="" class="w-12 h-12 rounded-lg object-cover">
+            <p class="text-white/30 text-xs">Current photo — upload to replace</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Description *</label>
+          <textarea name="description" rows="3" required placeholder="Describe this room…"
+            class="dash-input w-full {% if form.description.errors %}border-red-500/50{% endif %}">{{ form.description.value|default:'' }}</textarea>
+          {% if form.description.errors %}<p class="text-red-400 text-xs mt-1">{{ form.description.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-white/40 text-xs font-semibold uppercase tracking-wider mb-2">Amenities</label>
+          <input type="text" name="amenities" value="{{ form.amenities.value|default:'' }}"
+            placeholder="WiFi, Hot Shower, Breakfast, Air Conditioning, TV"
+            class="dash-input w-full">
+          <p class="text-white/20 text-xs mt-1">Comma-separated list of amenities</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input type="checkbox" name="is_available" id="avail" value="1" class="w-4 h-4 accent-amber-500 cursor-pointer"
+            {% if form.is_available.value != False %}checked{% endif %}>
+          <label for="avail" class="text-white/60 text-sm cursor-pointer">Room is available for booking</label>
+        </div>
+      </div>
+
+      <div class="flex gap-3 pt-3 border-t border-white/5">
+        <button type="submit" class="btn-primary">{% if room %}Save Changes{% else %}Add Room{% endif %}</button>
+        <a href="{% url 'dashboard_rooms' %}" class="btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

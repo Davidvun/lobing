@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login – Volcano View Hotel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'DM Sans', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    body { background: #080d08; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .bg-glow {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 50%, rgba(21,128,61,.16) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 85% 30%, rgba(180,83,9,.12) 0%, transparent 60%);
+    }
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(20px); }
+    .field {
+      width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      color: white; border-radius: 12px; padding: 12px 16px; font-size: .875rem; transition: all .25s;
+    }
+    .field:focus { outline: none; border-color: rgba(217,119,6,.6); background: rgba(255,255,255,.07); box-shadow: 0 0 0 3px rgba(217,119,6,.1); }
+    .field::placeholder { color: rgba(255,255,255,.25); }
+    .btn { background: linear-gradient(135deg, #d97706, #b45309); color: white; width: 100%; padding: 13px; border-radius: 12px; font-weight: 600; font-size: .9rem; transition: all .25s; border: none; cursor: pointer; position: relative; overflow: hidden; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(217,119,6,.35); }
+    .logo-box { background: linear-gradient(135deg, rgba(217,119,6,.25), rgba(21,128,61,.15)); border: 1px solid rgba(217,119,6,.25); animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,.2); } 50% { box-shadow: 0 0 0 10px rgba(217,119,6,0); } }
+    .slide-up { animation: slideUp .5s cubic-bezier(.16,1,.3,1) forwards; opacity: 0; }
+    @keyframes slideUp { from { transform:translateY(24px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+    .d1 { animation-delay: .05s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .18s; } .d4 { animation-delay: .24s; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="grid-bg"></div>
+  <div class="relative z-10 w-full max-w-sm px-4">
+
+    <div class="text-center mb-8 slide-up">
+      <div class="logo-box w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <svg width="24" height="24" fill="none" stroke="#f59e0b" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8.5 20L3 11l4-2 5-7 5 7 4 2-5.5 9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="text-amber-500 text-xs font-semibold tracking-[.2em] uppercase mb-1">Management Portal</p>
+      <h1 class="text-2xl font-bold text-white font-serif">Volcano View Hotel</h1>
+    </div>
+
+    <div class="card rounded-2xl p-7 slide-up d1">
+      <h2 class="text-base font-semibold text-white mb-1">Welcome back</h2>
+      <p class="text-white/40 text-sm mb-6">Sign in to your admin account</p>
+
+      {% if error %}
+      <div class="flex items-center gap-2.5 bg-red-500/10 border border-red-500/20 rounded-xl p-3.5 mb-5">
+        <svg class="w-4 h-4 text-red-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p class="text-red-400 text-sm">{{ error }}</p>
+      </div>
+      {% endif %}
+
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div class="slide-up d2">
+          <label class="block text-white/50 text-xs font-semibold uppercase tracking-wider mb-2">Username</label>
+          <input class="field" type="text" name="username" autocomplete="username" required placeholder="Enter username">
+        </div>
+        <div class="slide-up d3">
+          <label class="block text-white/50 text-xs font-semibold uppercase tracking-wider mb-2">Password</label>
+          <div class="relative">
+            <input class="field" type="password" name="password" id="pw" autocomplete="current-password" required placeholder="Enter password" style="padding-right:44px">
+            <button type="button" onclick="const f=document.getElementById('pw');f.type=f.type==='password'?'text':'password'" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="slide-up d4 pt-1">
+          <button type="submit" class="btn">Sign In to Dashboard</button>
+        </div>
+      </form>
+    </div>
+    <p class="text-center text-white/20 text-xs mt-5">© 2026 Volcano View Hotel</p>
+  </div>
+</body>
+</html>

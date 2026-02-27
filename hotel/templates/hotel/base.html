@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Volcano View Hotel – Rwanda{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .nav-link::after { content:''; display:block; height:2px; background:#d97706; width:0; transition:width .3s; }
+    .nav-link:hover::after, .nav-link.active::after { width:100%; }
+    .card-hover { transition: transform .3s, box-shadow .3s; }
+    .card-hover:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.12); }
+    html { scroll-behavior: smooth; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-white text-gray-800">
+
+<!-- NAV -->
+<nav class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+
+    <a href="{% url 'home' %}" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 bg-amber-600 rounded-xl flex items-center justify-center shadow-sm">
+        <i class="fa-solid fa-mountain text-white text-sm"></i>
+      </div>
+      <span class="text-lg font-bold text-gray-900 font-serif">Volcano View</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="{% url 'home' %}" class="nav-link text-sm font-medium text-gray-600 hover:text-gray-900 transition pb-0.5">Home</a>
+      <a href="{% url 'rooms' %}" class="nav-link text-sm font-medium text-gray-600 hover:text-gray-900 transition pb-0.5">Rooms</a>
+      <a href="{% url 'services' %}" class="nav-link text-sm font-medium text-gray-600 hover:text-gray-900 transition pb-0.5">Services</a>
+      <a href="{% url 'about' %}" class="nav-link text-sm font-medium text-gray-600 hover:text-gray-900 transition pb-0.5">About</a>
+      <a href="{% url 'contact' %}" class="nav-link text-sm font-medium text-gray-600 hover:text-gray-900 transition pb-0.5">Contact</a>
+      <a href="{% url 'rooms' %}" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition shadow-sm">Book Now</a>
+    </div>
+
+    <button id="menuBtn" class="md:hidden p-2 text-gray-600 hover:text-amber-600">
+      <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 space-y-1">
+    <a href="{% url 'home' %}" class="block py-2.5 text-sm font-medium text-gray-700 hover:text-amber-600">Home</a>
+    <a href="{% url 'rooms' %}" class="block py-2.5 text-sm font-medium text-gray-700 hover:text-amber-600">Rooms</a>
+    <a href="{% url 'services' %}" class="block py-2.5 text-sm font-medium text-gray-700 hover:text-amber-600">Services</a>
+    <a href="{% url 'about' %}" class="block py-2.5 text-sm font-medium text-gray-700 hover:text-amber-600">About</a>
+    <a href="{% url 'contact' %}" class="block py-2.5 text-sm font-medium text-gray-700 hover:text-amber-600">Contact</a>
+    <a href="{% url 'rooms' %}" class="block mt-2 bg-amber-600 text-white text-center text-sm font-semibold py-2.5 rounded-full">Book Now</a>
+  </div>
+</nav>
+
+{% if messages %}
+<div class="fixed top-20 right-4 z-50 space-y-2 max-w-sm" id="toasts">
+  {% for msg in messages %}
+  <div class="flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium border
+    {% if msg.tags == 'success' %}bg-green-50 border-green-200 text-green-800
+    {% elif msg.tags == 'error' %}bg-red-50 border-red-200 text-red-800
+    {% else %}bg-blue-50 border-blue-200 text-blue-800{% endif %}">
+    <i class="fa-solid {% if msg.tags == 'success' %}fa-circle-check text-green-500{% else %}fa-circle-info text-blue-500{% endif %} mt-0.5 flex-shrink-0"></i>
+    <span>{{ msg }}</span>
+    <button onclick="this.parentElement.remove()" class="ml-auto text-gray-400 hover:text-gray-600">✕</button>
+  </div>
+  {% endfor %}
+</div>
+<script>setTimeout(()=>{ const el=document.getElementById('toasts'); if(el) el.remove(); }, 5000);</script>
+{% endif %}
+
+<main class="pt-16">{% block content %}{% endblock %}</main>
+
+<!-- FOOTER -->
+<footer class="bg-gray-950 text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-9 h-9 bg-amber-600 rounded-xl flex items-center justify-center">
+          <i class="fa-solid fa-mountain text-white text-sm"></i>
+        </div>
+        <span class="text-lg font-bold font-serif">Volcano View Hotel</span>
+      </div>
+      <p class="text-gray-400 text-sm leading-relaxed mb-5">A peaceful African retreat in the heart of Musanze, Rwanda. Experience the beauty of the Volcanoes National Park from the comfort of your room.</p>
+      <div class="flex gap-3">
+        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-600 flex items-center justify-center transition"><i class="fab fa-facebook-f text-sm"></i></a>
+        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-600 flex items-center justify-center transition"><i class="fab fa-instagram text-sm"></i></a>
+        <a href="#" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-amber-600 flex items-center justify-center transition"><i class="fab fa-tripadvisor text-sm"></i></a>
+      </div>
+    </div>
+    <div>
+      <p class="font-semibold text-sm mb-4">Quick Links</p>
+      <ul class="space-y-2 text-sm text-gray-400">
+        <li><a href="{% url 'home' %}" class="hover:text-amber-400 transition">Home</a></li>
+        <li><a href="{% url 'rooms' %}" class="hover:text-amber-400 transition">Rooms & Rates</a></li>
+        <li><a href="{% url 'services' %}" class="hover:text-amber-400 transition">Services</a></li>
+        <li><a href="{% url 'about' %}" class="hover:text-amber-400 transition">About Us</a></li>
+        <li><a href="{% url 'contact' %}" class="hover:text-amber-400 transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-sm mb-4">Contact</p>
+      <ul class="space-y-3 text-sm text-gray-400">
+        <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-amber-500 mt-0.5"></i>NO 21, NM 222 St, Musanze, Rwanda</li>
+        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-amber-500"></i>(+250) 788 821 820</li>
+        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-amber-500"></i>info@volcanoviewrw.com</li>
+        <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-amber-500"></i>24/7 – Every day</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
+      <p>© 2026 Volcano View Hotel. All rights reserved.</p>
+      <p>Built with Django & Tailwind CSS</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+</script>
+</body>
+</html>

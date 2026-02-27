@@ -1,0 +1,24 @@
+🏨 NEW ROOM BOOKING
+===================
+
+Booking ID:    #{{ booking.pk }}
+Room:          {{ booking.room.name }} (${{ booking.room.price_per_night }}/night)
+
+Guest Name:    {{ booking.guest_name }}
+Guest Email:   {{ booking.guest_email }}
+Guest Phone:   {{ booking.guest_phone }}
+
+Check-in:      {{ booking.check_in|date:"D, M j, Y" }}
+Check-out:     {{ booking.check_out|date:"D, M j, Y" }}
+Nights:        {{ booking.total_nights }}
+Adults:        {{ booking.adults }}
+Children:      {{ booking.children }}
+
+Estimated Total: ${{ booking.total_price }}
+
+Special Requests:
+{{ booking.special_requests|default:"None" }}
+
+Status: PENDING — please confirm or contact the guest.
+
+Manage bookings: http://127.0.0.1:8000/dashboard/bookings/

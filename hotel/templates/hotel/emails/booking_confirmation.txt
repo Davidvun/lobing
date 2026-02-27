@@ -1,0 +1,25 @@
+Dear {{ booking.guest_name }},
+
+Thank you for booking with Volcano View Hotel!
+
+BOOKING CONFIRMATION
+====================
+Reference:   #{{ booking.pk }}
+Room:        {{ booking.room.name }}
+Check-in:    {{ booking.check_in|date:"D, M j, Y" }}
+Check-out:   {{ booking.check_out|date:"D, M j, Y" }}
+Duration:    {{ booking.total_nights }} night(s)
+Guests:      {{ booking.adults }} adult(s), {{ booking.children }} child(ren)
+Total:       ${{ booking.total_price }}
+
+Our team will contact you within 24 hours to confirm your booking.
+
+CONTACT US:
+Phone:   (+250) 788 821 820
+Email:   info@volcanoviewrw.com
+Address: NO 21, NM 222 St, Musanze, Rwanda
+
+We look forward to welcoming you!
+
+Warm regards,
+Volcano View Hotel Team

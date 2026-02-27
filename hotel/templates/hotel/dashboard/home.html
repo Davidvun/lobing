@@ -1,0 +1,109 @@
+{% extends 'hotel/dashboard/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-white font-serif">Dashboard Overview</h1>
+  <p class="text-white/40 text-sm mt-1">Welcome back, {{ request.user.username }}. Here's what's happening.</p>
+</div>
+
+<!-- STATS -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <div class="stat-card">
+    <div class="flex items-start justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      </div>
+      <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full">All time</span>
+    </div>
+    <p class="text-3xl font-bold text-white">{{ total_bookings }}</p>
+    <p class="text-white/40 text-xs mt-1">Total Bookings</p>
+  </div>
+  <div class="stat-card">
+    <div class="flex items-start justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+        <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <span class="text-xs bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded-full">Action needed</span>
+    </div>
+    <p class="text-3xl font-bold text-white">{{ pending_bookings }}</p>
+    <p class="text-white/40 text-xs mt-1">Pending Bookings</p>
+  </div>
+  <div class="stat-card">
+    <div class="flex items-start justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+      </div>
+      <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Unread</span>
+    </div>
+    <p class="text-3xl font-bold text-white">{{ unread_messages }}</p>
+    <p class="text-white/40 text-xs mt-1">New Messages</p>
+  </div>
+  <div class="stat-card">
+    <div class="flex items-start justify-between mb-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
+        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </div>
+      <span class="text-xs bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded-full">Live</span>
+    </div>
+    <p class="text-3xl font-bold text-white">{{ available_rooms }}<span class="text-white/30 text-lg">/{{ total_rooms }}</span></p>
+    <p class="text-white/40 text-xs mt-1">Available Rooms</p>
+  </div>
+</div>
+
+<!-- RECENT ACTIVITY -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2 card overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-white/5">
+      <h2 class="font-semibold text-white text-sm">Recent Bookings</h2>
+      <a href="{% url 'dashboard_bookings' %}" class="text-amber-400 hover:text-amber-300 text-xs transition">View all →</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="data-table">
+        <thead><tr><th>Guest</th><th>Room</th><th>Check-in</th><th>Status</th><th>Total</th></tr></thead>
+        <tbody>
+          {% for b in recent_bookings %}
+          <tr>
+            <td>
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-amber-600/20 flex items-center justify-center text-amber-400 text-xs font-bold flex-shrink-0">{{ b.guest_name|first|upper }}</div>
+                <div><p class="font-medium text-sm leading-tight">{{ b.guest_name }}</p><p class="text-white/30 text-xs">{{ b.guest_email|truncatechars:22 }}</p></div>
+              </div>
+            </td>
+            <td class="text-white/60 text-xs">{{ b.room.name }}</td>
+            <td class="text-white/60 text-xs">{{ b.check_in|date:"M j, Y" }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></td>
+            <td class="text-amber-400 font-bold text-sm">${{ b.total_price }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-center text-white/30 py-10">No bookings yet</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-white/5">
+      <h2 class="font-semibold text-white text-sm">Recent Messages</h2>
+      <a href="{% url 'dashboard_messages' %}" class="text-amber-400 hover:text-amber-300 text-xs transition">View all →</a>
+    </div>
+    <div class="divide-y divide-white/5">
+      {% for msg in recent_messages %}
+      <a href="{% url 'dashboard_message_detail' msg.pk %}" class="block px-5 py-4 hover:bg-white/2 transition group">
+        <div class="flex items-start justify-between gap-2 mb-1">
+          <p class="text-sm font-medium text-white truncate group-hover:text-amber-300 transition">{{ msg.name }}</p>
+          {% if not msg.is_read %}<span class="w-2 h-2 bg-amber-400 rounded-full flex-shrink-0 mt-1"></span>{% endif %}
+        </div>
+        <p class="text-xs text-white/40 truncate">{{ msg.subject }}</p>
+        <p class="text-xs text-white/20 mt-1">{{ msg.created_at|date:"M j" }}</p>
+      </a>
+      {% empty %}
+      <p class="text-center text-white/30 text-sm py-10">No messages yet</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

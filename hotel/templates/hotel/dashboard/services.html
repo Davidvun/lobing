@@ -1,0 +1,51 @@
+{% extends 'hotel/dashboard/base.html' %}
+{% block title %}Services{% endblock %}
+{% block breadcrumb %}Services{% endblock %}
+{% block nav_services %}active{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-white font-serif">Services</h1>
+    <p class="text-white/40 text-sm mt-1">Manage what appears on the public services page</p>
+  </div>
+  <a href="{% url 'dashboard_service_add' %}" class="btn-primary">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+    Add Service
+  </a>
+</div>
+
+<div class="card overflow-hidden">
+  <table class="data-table">
+    <thead><tr><th>Order</th><th>Icon</th><th>Title</th><th>Description</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for s in services %}
+      <tr>
+        <td class="text-white/30 font-mono text-xs">{{ s.order }}</td>
+        <td>
+          <div class="w-9 h-9 rounded-lg bg-amber-600/15 border border-amber-600/20 flex items-center justify-center">
+            <i class="fa-solid fa-{{ s.icon }} text-amber-400 text-sm"></i>
+          </div>
+        </td>
+        <td class="font-semibold text-white">{{ s.title }}</td>
+        <td class="text-white/40 text-xs max-w-xs">{{ s.description|truncatechars:60 }}</td>
+        <td>
+          <div class="flex gap-2">
+            <a href="{% url 'dashboard_service_edit' s.pk %}" class="btn-ghost text-xs">Edit</a>
+            <form method="post" action="{% url 'dashboard_service_delete' s.pk %}" onsubmit="return confirm('Delete this service?')">
+              {% csrf_token %}
+              <button class="btn-danger text-xs">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-white/30 py-12">No services yet. <a href="{% url 'dashboard_service_add' %}" class="text-amber-400">Add one →</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-white/20 text-xs mt-4 text-center">Icon names from <a href="https://fontawesome.com/icons" target="_blank" class="text-amber-500/50 hover:text-amber-400">Font Awesome Free</a> e.g. <code class="text-white/30">wifi</code>, <code class="text-white/30">car</code>, <code class="text-white/30">utensils</code>, <code class="text-white/30">binoculars</code></p>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock %}

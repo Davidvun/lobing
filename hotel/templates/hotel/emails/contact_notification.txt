@@ -1,0 +1,15 @@
+📩 NEW CONTACT MESSAGE
+======================
+
+From:     {{ msg.name }}
+Email:    {{ msg.email }}
+Phone:    {{ msg.phone|default:"Not provided" }}
+Subject:  {{ msg.subject }}
+Date:     {{ msg.created_at|date:"D, M j, Y – H:i" }}
+
+Message:
+--------
+{{ msg.message }}
+
+Reply to: {{ msg.email }}
+View in dashboard: http://127.0.0.1:8000/dashboard/messages/

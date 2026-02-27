@@ -1,0 +1,38 @@
+{% extends 'hotel/base.html' %}
+{% block title %}About Us – Volcano View Hotel{% endblock %}
+{% block content %}
+<section class="py-24 bg-white min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-3">Our Story</p>
+      <h1 class="text-4xl font-bold text-gray-900 font-serif">About Volcano View Hotel</h1>
+      <div class="w-14 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center mb-20">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-5 font-serif">A Home Away From Home</h2>
+        <p class="text-gray-600 leading-relaxed mb-4">Volcano View Hotel is owned and run by Isaac Nsanzumuhire, a professional tour guide from Rwanda. Nestled in the heart of Musanze, Northern Province, we offer a peaceful and authentic African retreat.</p>
+        <p class="text-gray-600 leading-relaxed mb-4">Our hotel sits in the shadow of Rwanda's magnificent volcanoes, providing breathtaking views and easy access to the world-famous Volcanoes National Park — home to the endangered mountain gorillas.</p>
+        <p class="text-gray-600 leading-relaxed">We believe that home is a feeling, not a place. At Volcano View, we give you that feeling — with joy, happiness, and freedom.</p>
+      </div>
+      <div class="rounded-2xl overflow-hidden h-80 bg-gradient-to-br from-green-800 to-green-950 flex items-center justify-center">
+        <i class="fa-solid fa-mountain text-9xl text-white/20"></i>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-20">
+      <div class="text-center p-6 rounded-2xl bg-amber-50"><p class="text-3xl font-bold text-amber-600 mb-1">5+</p><p class="text-sm text-gray-500">Years Experience</p></div>
+      <div class="text-center p-6 rounded-2xl bg-amber-50"><p class="text-3xl font-bold text-amber-600 mb-1">500+</p><p class="text-sm text-gray-500">Happy Guests</p></div>
+      <div class="text-center p-6 rounded-2xl bg-amber-50"><p class="text-3xl font-bold text-amber-600 mb-1">4.9★</p><p class="text-sm text-gray-500">Average Rating</p></div>
+      <div class="text-center p-6 rounded-2xl bg-amber-50"><p class="text-3xl font-bold text-amber-600 mb-1">24/7</p><p class="text-sm text-gray-500">Support</p></div>
+    </div>
+    <div class="bg-amber-600 rounded-3xl p-12 text-center text-white">
+      <h2 class="text-3xl font-bold mb-4 font-serif">Ready to Experience Rwanda?</h2>
+      <p class="text-amber-100 mb-8 max-w-md mx-auto">Book your stay at Volcano View and discover the land of a thousand hills.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{% url 'rooms' %}" class="bg-white text-amber-700 font-bold px-8 py-3.5 rounded-full hover:bg-amber-50 transition">Book a Room</a>
+        <a href="{% url 'contact' %}" class="border-2 border-white text-white font-bold px-8 py-3.5 rounded-full hover:bg-amber-700 transition">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

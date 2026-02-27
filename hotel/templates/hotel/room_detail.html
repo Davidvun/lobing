@@ -1,0 +1,52 @@
+{% extends 'hotel/base.html' %}
+{% block title %}{{ room.name }} – Volcano View Hotel{% endblock %}
+{% block content %}
+<section class="py-20 min-h-screen bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a href="{% url 'rooms' %}" class="inline-flex items-center gap-2 text-amber-600 hover:text-amber-700 text-sm font-medium mb-8"><i class="fa-solid fa-arrow-left"></i> Back to Rooms</a>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <div class="rounded-2xl overflow-hidden h-80 mb-6 bg-amber-50">
+          {% if room.image %}
+          <img src="{{ room.image.url }}" alt="{{ room.name }}" class="w-full h-full object-cover">
+          {% else %}
+          <div class="w-full h-full flex items-center justify-center"><i class="fa-solid fa-bed text-8xl text-amber-200"></i></div>
+          {% endif %}
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">{{ room.get_category_display }}</span>
+          <span class="text-sm text-gray-500"><i class="fa-solid fa-users text-amber-500 mr-1"></i>Up to {{ room.capacity }} guests</span>
+        </div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-4 font-serif">{{ room.name }}</h1>
+        <p class="text-gray-600 leading-relaxed mb-8">{{ room.description }}</p>
+        {% if room.amenities_list %}
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Room Amenities</h2>
+        <div class="grid grid-cols-2 gap-3">
+          {% for a in room.amenities_list %}
+          <div class="flex items-center gap-2 text-gray-700 text-sm">
+            <i class="fa-solid fa-circle-check text-green-500"></i>{{ a }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div>
+        <div class="bg-white border-2 border-amber-100 rounded-2xl p-6 shadow-lg sticky top-24">
+          <div class="text-center mb-5 pb-5 border-b border-gray-100">
+            <p class="text-gray-400 text-sm">Starting from</p>
+            <p class="text-4xl font-bold text-amber-600">${{ room.price_per_night }}</p>
+            <p class="text-gray-400 text-sm">per night</p>
+          </div>
+          <ul class="text-sm text-gray-600 space-y-2.5 mb-6">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Breakfast included</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Free Wi-Fi</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Free cancellation</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> No payment required now</li>
+          </ul>
+          <a href="{% url 'book_room' room.pk %}" class="block w-full bg-amber-600 hover:bg-amber-700 text-white text-center font-bold py-3.5 rounded-xl transition text-sm">Book This Room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

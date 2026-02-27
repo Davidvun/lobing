@@ -1,0 +1,245 @@
+{% extends 'hotel/base.html' %}
+{% block title %}Volcano View Hotel – Rwanda's Premier Retreat{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-950">
+  <div class="absolute inset-0 opacity-30"
+    style="background: url('https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=1920&q=80') center/cover no-repeat;">
+  </div>
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(0,0,0,.5) 0%, rgba(0,0,0,.7) 100%);">
+  </div>
+  <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+    <p class="text-amber-400 text-xs font-semibold tracking-[0.3em] uppercase mb-5">Musanze, Rwanda</p>
+    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight font-serif">
+      Where Nature Meets<br><span class="text-amber-400">Comfort</span>
+    </h1>
+    <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+      A peaceful African retreat in the shadow of Rwanda's magnificent volcanoes. Home is a feeling — and we give you
+      that feeling.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="{% url 'rooms' %}"
+        class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-9 py-4 rounded-full transition shadow-lg hover:shadow-amber-900/40 hover:-translate-y-0.5 transform">
+        <i class="fa-solid fa-bed mr-2"></i>Browse Rooms
+      </a>
+      <a href="{% url 'contact' %}"
+        class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-9 py-4 rounded-full backdrop-blur transition">
+        <i class="fa-solid fa-phone mr-2"></i>Contact Us
+      </a>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <i class="fa-solid fa-chevron-down text-white/40 text-lg"></i>
+  </div>
+</section>
+
+<!-- RATE STRIP -->
+<section class="bg-amber-600 py-5">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="text-white text-center md:text-left">
+      <p class="text-amber-100 text-sm">Rooms from</p>
+      <p class="text-2xl font-bold">$40 <span class="text-amber-200 text-base font-normal">/ night</span> · Breakfast
+        included</p>
+    </div>
+    <a href="{% url 'rooms' %}"
+      class="bg-white text-amber-700 font-bold px-8 py-3 rounded-full hover:bg-amber-50 transition shadow-md">Check
+      Availability →</a>
+  </div>
+</section>
+
+<!-- SERVICES / WHY US -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-3">Why Choose Us</p>
+      <h2 class="text-4xl font-bold text-gray-900 font-serif">Why We Are The Best</h2>
+      <div class="w-14 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for service in services %}
+      <div
+        class="text-center p-8 rounded-2xl border border-gray-100 hover:border-amber-200 hover:shadow-xl transition group">
+        <div
+          class="w-16 h-16 bg-amber-50 group-hover:bg-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5 transition duration-300">
+          <i
+            class="fa-solid fa-{{ service.icon }} text-2xl text-amber-600 group-hover:text-white transition duration-300"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">{{ service.title }}</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">{{ service.description }}</p>
+      </div>
+      {% empty %}
+      <div
+        class="text-center p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition group hover:border-amber-200">
+        <div
+          class="w-16 h-16 bg-amber-50 group-hover:bg-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5 transition">
+          <i class="fa-solid fa-map-marked-alt text-2xl text-amber-600 group-hover:text-white transition"></i></div>
+        <h3 class="text-xl font-bold mb-3">Activities</h3>
+        <p class="text-gray-500 text-sm">Expert recommendations for activities in the Volcanoes National Park area.</p>
+      </div>
+      <div
+        class="text-center p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition group hover:border-amber-200">
+        <div
+          class="w-16 h-16 bg-amber-50 group-hover:bg-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5 transition">
+          <i class="fa-solid fa-car text-2xl text-amber-600 group-hover:text-white transition"></i></div>
+        <h3 class="text-xl font-bold mb-3">Travel Arrangements</h3>
+        <p class="text-gray-500 text-sm">We arrange all your travel needs — just send a message and we handle
+          everything.</p>
+      </div>
+      <div
+        class="text-center p-8 rounded-2xl border border-gray-100 hover:shadow-xl transition group hover:border-amber-200">
+        <div
+          class="w-16 h-16 bg-amber-50 group-hover:bg-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5 transition">
+          <i class="fa-solid fa-person-hiking text-2xl text-amber-600 group-hover:text-white transition"></i></div>
+        <h3 class="text-xl font-bold mb-3">Private Guide</h3>
+        <p class="text-gray-500 text-sm">Professional guide service to ensure you get the very best experience in
+          Rwanda.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED ROOMS -->
+<section class="py-24 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-3">Accommodation</p>
+      <h2 class="text-4xl font-bold text-gray-900 font-serif">Our Rooms</h2>
+      <div class="w-14 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for room in rooms %}
+      <div class="bg-white rounded-2xl overflow-hidden shadow-sm card-hover border border-gray-100">
+        <div class="relative h-52 overflow-hidden">
+          {% if room.image %}
+          <img src="{{ room.image.url }}" alt="{{ room.name }}"
+            class="w-full h-full object-cover hover:scale-110 transition duration-700">
+          {% else %}
+          <div class="w-full h-full bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center">
+            <i class="fa-solid fa-bed text-5xl text-amber-300"></i>
+          </div>
+          {% endif %}
+          <span class="absolute top-3 right-3 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">{{
+            room.get_category_display }}</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">{{ room.name }}</h3>
+          <p class="text-gray-500 text-sm mb-4 line-clamp-2 leading-relaxed">{{ room.description }}</p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="text-xs text-gray-500 bg-gray-50 px-3 py-1 rounded-full"><i
+                class="fa-solid fa-users text-amber-500 mr-1"></i>{{ room.capacity }} guests</span>
+            {% for a in room.amenities_list|slice:":2" %}
+            <span class="text-xs text-gray-500 bg-gray-50 px-3 py-1 rounded-full"><i
+                class="fa-solid fa-check text-green-500 mr-1"></i>{{ a }}</span>
+            {% endfor %}
+          </div>
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div><span class="text-2xl font-bold text-amber-600">${{ room.price_per_night }}</span><span
+                class="text-gray-400 text-sm"> /night</span></div>
+            <a href="{% url 'book_room' room.pk %}"
+              class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">Book
+              Now</a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-span-3 text-center py-16 text-gray-400">
+        <i class="fa-solid fa-bed text-5xl mb-4 block"></i>
+        <p class="text-lg">No rooms available right now. Please check back soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% if rooms %}
+    <div class="text-center mt-12">
+      <a href="{% url 'rooms' %}"
+        class="border-2 border-amber-600 text-amber-600 hover:bg-amber-600 hover:text-white font-semibold px-8 py-3.5 rounded-full transition">View
+        All Rooms →</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <p class="text-amber-600 text-xs font-semibold tracking-widest uppercase mb-3">Explore Rwanda</p>
+      <h2 class="text-4xl font-bold text-gray-900 font-serif">Our Destinations</h2>
+      <div class="w-14 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {% for dest in destinations %}
+      <div class="relative rounded-2xl overflow-hidden h-52 group cursor-pointer">
+        <div class="w-full h-full bg-gradient-to-br from-green-900 to-green-950 flex items-center justify-center">
+          <i class="fa-solid fa-mountain text-6xl text-white/20 group-hover:scale-110 transition duration-500"></i>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute inset-0 bg-amber-600/0 group-hover:bg-amber-600/10 transition"></div>
+        <div class="absolute bottom-0 p-5 text-white">
+          <p class="font-bold text-base group-hover:text-amber-300 transition">{{ dest }}</p>
+          <p class="text-xs text-white/50 mt-0.5">Rwanda</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-24 bg-amber-600">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <p class="text-amber-100 text-xs font-semibold tracking-widest uppercase mb-3">Guest Reviews</p>
+      <h2 class="text-4xl font-bold text-white font-serif">What Guests Say</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8">
+        <div class="flex gap-0.5 text-amber-200 mb-5">{% for i in "12345" %}<i class="fa-solid fa-star text-sm"></i>{%
+          endfor %}</div>
+        <p class="text-white/90 italic mb-6 leading-relaxed">"Isaac couldn't have been a better guide. His B&B feels
+          like a cosy home outside of home. Having a chance to spend time at Volcano View really put a big smile on our
+          face."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center font-bold text-white">T</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Tariq Islam</p>
+            <p class="text-amber-200 text-xs">via Google Review</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-8">
+        <div class="flex gap-0.5 text-amber-200 mb-5">{% for i in "12345" %}<i class="fa-solid fa-star text-sm"></i>{%
+          endfor %}</div>
+        <p class="text-white/90 italic mb-6 leading-relaxed">"This is a place where you will find that peaceful African
+          holiday. The team helps you make your experience more comfortable and enjoyable. Truly exceptional!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-amber-400 rounded-full flex items-center justify-center font-bold text-white">E</div>
+          <div>
+            <p class="font-semibold text-white text-sm">Exceptional Stay</p>
+            <p class="text-amber-200 text-xs">via Booking.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="py-24 bg-gray-950 text-white text-center">
+  <div class="max-w-2xl mx-auto px-4">
+    <h2 class="text-4xl font-bold mb-4 font-serif">Ready for Your Adventure?</h2>
+    <p class="text-gray-400 mb-10 text-lg">Book your stay at Volcano View and experience the real spirit of Rwanda.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="{% url 'rooms' %}"
+        class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-10 py-4 rounded-full transition shadow-lg">Book a
+        Room</a>
+      <a href="{% url 'contact' %}"
+        class="border border-gray-700 hover:border-amber-500 text-gray-300 hover:text-white font-semibold px-10 py-4 rounded-full transition">Get
+        in Touch</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
